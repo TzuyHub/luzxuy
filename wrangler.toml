@@ -1,0 +1,12 @@
+name = "luzxuzuy-account-gateway"
+main = "worker.js"
+compatibility_date = "2026-12-22"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "luzxuzuy-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[vars]
+AI_WORKER_URL = "https://luau-agent.duy889652.workers.dev/"
+FRONTEND_ORIGIN = "https://tzuyhub.github.io/luzxuy
