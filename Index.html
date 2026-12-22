@@ -1,1 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b12">
+<title>LUZxUZUY AI</title>
+<style>
+:root{--bg:#090b12;--panel:#111522;--panel2:#191f30;--line:#292f42;--text:#eef1fb;--muted:#929bb2;--accent:#8d72ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,system-ui,sans-serif;height:100dvh}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.hidden{display:none!important}
+.auth-wrap{min-height:100dvh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 0,#28204c 0,transparent 55%),var(--bg)}
+.auth-card{width:min(100%,420px);padding:28px;border:1px solid var(--line);border-radius:22px;background:#111522ee;box-shadow:0 25px 80px #0008}
+.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:800;margin-bottom:27px}
+.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#a17cff,#477fff);font-size:22px}
+.auth-card h1{font-size:25px;margin:0 0 8px}.sub{color:var(--muted);line-height:1.6;margin:0 0 22px}
+.field{display:block;margin:14px 0}.field span{display:block;font-size:12px;color:#b7bfd1;margin-bottom:7px}
+.field input{width:100%;background:#0b0f19;border:1px solid var(--line);border-radius:11px;padding:13px;color:white;outline:none}
+.field input:focus{border-color:var(--accent)}
+.primary{border:0;border-radius:11px;background:linear-gradient(135deg,#9877ff,#557fff);color:white;padding:13px 16px;font-weight:700;width:100%;margin-top:10px}
+.switch{border:0;background:none;color:#b9aaff;padding:12px 0 0;width:100%}
+.error{color:#ff929d;font-size:12px;min-height:18px;margin-top:10px}
+.app{height:100dvh;display:flex}.sidebar{width:270px;flex-shrink:0;border-right:1px solid var(--line);background:#0d111c;padding:17px;display:flex;flex-direction:column}
+.side-brand{font-weight:800;font-size:18px;margin:4px 0 25px}.new{padding:12px;border:1px solid var(--line);background:var(--panel);color:white;border-radius:11px;text-align:left}
+.history{overflow:auto;flex:1;margin-top:20px}.history button{width:100%;display:block;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:none;border:0;color:#b8bfd0;padding:11px;border-radius:9px}.history button:hover{background:var(--panel2)}
+.profile{border-top:1px solid var(--line);padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}.profile small{display:block;color:var(--muted);margin-top:3px}.logout{background:var(--panel2);color:white;border:1px solid var(--line);padding:8px;border-radius:8px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}.top{height:62px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px}.top strong{font-size:15px}.search{border:1px solid var(--line);background:var(--panel2);color:#c9bdff;padding:9px 12px;border-radius:9px}
+.chat{flex:1;overflow:auto;padding:25px 16px}.inner{max-width:820px;margin:auto}.welcome{text-align:center;padding:9vh 0 20px}.welcome .logo{margin:auto;width:62px;height:62px;font-size:28px}.welcome h1{font-size:28px}.welcome p{color:var(--muted)}.suggestions{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:610px;margin:25px auto}.suggestions button{background:var(--panel);color:#cdd3e3;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left}
+.msg{display:flex;gap:12px;margin:22px 0}.avatar{width:34px;height:34px;flex-shrink:0;display:grid;place-items:center;border-radius:11px;background:var(--panel2)}.msgbody{min-width:0;flex:1;line-height:1.75}.who{font-size:11px;color:var(--muted);margin-bottom:5px}.answer{white-space:pre-wrap;overflow-wrap:anywhere}.sources{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.sources a{display:block;color:#a8bdff;margin:7px 0;font-size:12px;overflow-wrap:anywhere}.actions button{margin:8px 7px 0 0;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--muted);padding:5px 9px;font-size:11px}
+.composer{padding:12px 16px 18px}.compose-inner{max-width:820px;margin:auto;border:1px solid #343b50;background:#121725;border-radius:16px;padding:12px}.compose-inner textarea{width:100%;min-height:45px;max-height:160px;resize:vertical;background:none;border:0;outline:none;color:white;padding:7px}.compose-bottom{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px}.send{background:var(--accent);border:0;color:white;border-radius:9px;width:39px;height:36px;font-size:19px}.send:disabled{opacity:.4}.note{text-align:center;color:#707991;font-size:10px;margin-top:8px}
+@media(max-width:700px){.sidebar{position:fixed;z-index:4;inset:0 auto 0 0;transform:translateX(-100%);transition:.2s}.sidebar.open{transform:none}.top{padding:0 12px}.suggestions{grid-template-columns:1fr}.welcome h1{font-size:23px}}
+</style>
+</head>
+<body>
+<section id="auth" class="auth-wrap">
+ <div class="auth-card">
+  <div class="brand"><div class="logo">✦</div> LUZxUZUY AI</div>
+  <h1 id="authTitle">Đăng nhập</h1>
+  <p class="sub" id="authSub">Đăng nhập để tiếp tục trò chuyện và đồng bộ lịch sử trên các thiết bị.</p>
+  <form id="authForm">
+   <label class="field hidden" id="nameField"><span>Tên người dùng</span><input id="username" autocomplete="username" minlength="2" maxlength="32"></label>
+   <label class="field"><span>Email</span><input id="email" type="email" autocomplete="email" required></label>
+   <label class="field"><span>Mật khẩu</span><input id="password" type="password" autocomplete="current-password" minlength="10" required></label>
+   <button class="primary" id="authSubmit">Đăng nhập</button>
+   <div class="error" id="authError"></div>
+  </form>
+  <button class="switch" id="authSwitch" type="button">Chưa có tài khoản? Đăng ký</button>
+ </div>
+</section>
 
+<div id="app" class="app hidden">
+ <aside class="sidebar" id="sidebar">
+  <div class="side-brand">✦ LUZxUZUY AI</div>
+  <button class="new" id="newChat">＋ Cuộc trò chuyện mới</button>
+  <div class="history" id="history"></div>
+  <div class="profile"><div><b id="profileName"></b><small id="profileEmail"></small></div><button class="logout" id="logout">Thoát</button></div>
+ </aside>
+ <main class="main">
+  <header class="top"><strong>LUZxUZUY AI</strong><button class="search" id="searchBtn">⌕ Web Search: OFF</button></header>
+  <section class="chat" id="chat"><div class="inner" id="inner">
+   <div class="welcome" id="welcome"><div class="logo">✦</div><h1>Bạn muốn tìm hiểu điều gì?</h1><p>AI Assistant · Lập trình · Nghiên cứu · Phân tích</p>
+    <div class="suggestions">
+     <button data-prompt="Viết script Roblox Luau hoàn chỉnh">⌘ Viết script Luau</button>
+     <button data-prompt="Giải thích một chủ đề kỹ thuật chuyên sâu">◈ Giải thích kiến thức</button>
+     <button data-prompt="Nghiên cứu thông tin từ nhiều nguồn">⌕ Nghiên cứu nhiều nguồn</button>
+     <button data-prompt="Debug và sửa lỗi code của tôi">⚙ Debug code</button>
+    </div>
+   </div>
+  </div></section>
+  <footer class="composer"><div class="compose-inner"><textarea id="prompt" placeholder="Nhập câu hỏi..." rows="2"></textarea><div class="compose-bottom"><span>Enter để gửi · Shift + Enter xuống dòng</span><button class="send" id="send">↑</button></div></div><div class="note">Câu trả lời AI có thể chưa chính xác. Hãy kiểm chứng thông tin quan trọng.</div></footer>
+ </main>
+</div>
+<script>
+const API = "https://YOUR-ACCOUNT-GATEWAY.workers.dev";
+let token = localStorage.getItem("luz_session") || "";
+let user = null, currentConversation = null, messages = [], searchEnabled = false, busy = false, registering = false;
+
+const $ = id => document.getElementById(id);
+async function api(path, options={}) {
+ const headers = {"Content-Type":"application/json", ...(options.headers||{})};
+ if(token) headers.Authorization = "Bearer " + token;
+ const res = await fetch(API + path, {...options, headers});
+ let data; try { data = await res.json(); } catch { data = {}; }
+ if(!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+ return data;
+}
+function showAuth(message="") {
+ $("auth").classList.remove("hidden"); $("app").classList.add("hidden");
+ $("authError").textContent = message;
+}
+function showApp() {
+ $("auth").classList.add("hidden"); $("app").classList.remove("hidden");
+ $("profileName").textContent=user.username; $("profileEmail").textContent=user.email;
+}
+function authMode(reg) {
+ registering=reg;
+ $("authTitle").textContent=reg?"Tạo tài khoản":"Đăng nhập";
+ $("authSub").textContent=reg?"Tạo tài khoản để lưu và đồng bộ lịch sử AI.":"Đăng nhập để tiếp tục trò chuyện và đồng bộ lịch sử.";
+ $("nameField").classList.toggle("hidden",!reg);
+ $("username").required=reg;
+ $("password").autocomplete=reg?"new-password":"current-password";
+ $("authSubmit").textContent=reg?"Tạo tài khoản":"Đăng nhập";
+ $("authSwitch").textContent=reg?"Đã có tài khoản? Đăng nhập":"Chưa có tài khoản? Đăng ký";
+ $("authError").textContent="";
+}
+$("authSwitch").onclick=()=>authMode(!registering);
+$("authForm").onsubmit=async e=>{
+ e.preventDefault(); $("authSubmit").disabled=true; $("authError").textContent="";
+ try {
+  const payload={email:$("email").value.trim(),password:$("password").value};
+  if(registering) payload.username=$("username").value.trim();
+  const data=await api(registering?"/auth/register":"/auth/login",{method:"POST",body:JSON.stringify(payload)});
+  token=data.token; localStorage.setItem("luz_session",token); user=data.user;
+  showApp(); await loadHistory(); newChat();
+ } catch(err) {$("authError").textContent=err.message;}
+ finally {$("authSubmit").disabled=false;}
+};
+async function initialize(){
+ if(!token){showAuth();return;}
+ try {const data=await api("/auth/me");user=data.user;showApp();await loadHistory();newChat();}
+ catch {token="";localStorage.removeItem("luz_session");showAuth("Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại.");}
+}
+$("logout").onclick=async()=>{
+ try{await api("/auth/logout",{method:"POST",body:"{}"});}catch{}
+ token="";user=null;localStorage.removeItem("luz_session");currentConversation=null;messages=[];showAuth();
+};
+function newChat(){
+ currentConversation=null;messages=[];
+ $("inner").innerHTML=`<div class="welcome" id="welcome"><div class="logo">✦</div><h1>Bạn muốn tìm hiểu điều gì?</h1><p>AI Assistant · Lập trình · Nghiên cứu · Phân tích</p><div class="suggestions"><button data-prompt="Viết script Roblox Luau hoàn chỉnh">⌘ Viết script Luau</button><button data-prompt="Giải thích một chủ đề kỹ thuật chuyên sâu">◈ Giải thích kiến thức</button><button data-prompt="Nghiên cứu thông tin từ nhiều nguồn">⌕ Nghiên cứu nhiều nguồn</button><button data-prompt="Debug và sửa lỗi code của tôi">⚙ Debug code</button></div></div>`;
+ $("sidebar").classList.remove("open");
+}
+async function loadHistory(){
+ const data=await api("/conversations");
+ const box=$("history");box.innerHTML="";
+ for(const c of data.conversations||[]){
+  const b=document.createElement("button");b.textContent=c.title||"Cuộc trò chuyện";
+  b.onclick=()=>openConversation(c.id);box.appendChild(b);
+ }
+}
+async function openConversation(id){
+ try{
+  const data=await api("/conversations/"+id);
+  currentConversation=id;messages=data.messages||[];
+  $("inner").innerHTML="";
+  messages.forEach(m=>renderMessage(m.role,m.content,m.sources||[]));
+  $("chat").scrollTop=$("chat").scrollHeight;
+ }catch(e){alert(e.message);}
+}
+function renderMessage(role,content,sources=[]){
+ const div=document.createElement("div");div.className="msg";
+ const avatar=document.createElement("div");avatar.className="avatar";avatar.textContent=role==="user"?"U":"✦";
+ const body=document.createElement("div");body.className="msgbody";
+ const who=document.createElement("div");who.className="who";who.textContent=role==="user"?"Bạn":"LUZxUZUY AI";
+ const answer=document.createElement("div");answer.className="answer";answer.textContent=content;
+ body.append(who,answer);
+ if(sources.length){
+  const sb=document.createElement("div");sb.className="sources";sb.textContent="Nguồn tham khảo";
+  sources.forEach(s=>{
+   const url=typeof s==="string"?s:s.url;const title=typeof s==="string"?s:(s.title||s.name||s.url);
+   if(!url||!/^https?:\/\//i.test(url))return;
+   const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=title;sb.appendChild(a);
+  });body.appendChild(sb);
+ }
+ if(role==="assistant"){
+  const actions=document.createElement("div");actions.className="actions";
+  const copy=document.createElement("button");copy.textContent="Sao chép";copy.onclick=()=>navigator.clipboard.writeText(content);
+  actions.appendChild(copy);body.appendChild(actions);
+ }
+ div.append(avatar,body);$("inner").appendChild(div);return div;
+}
+$("inner").addEventListener("click",e=>{
+ const b=e.target.closest("[data-prompt]");if(b){$("prompt").value=b.dataset.prompt;sendMessage();}
+});
+$("newChat").onclick=newChat;
+$("searchBtn").onclick=()=>{searchEnabled=!searchEnabled;$("searchBtn").textContent="⌕ Web Search: "+(searchEnabled?"ON":"OFF");};
+async function sendMessage(){
+ if(busy)return;
+ const text=$("prompt").value.trim();if(!text)return;
+ $("prompt").value="";const welcome=$("welcome");if(welcome)welcome.remove();
+ messages.push({role:"user",content:text});renderMessage("user",text);
+ const loading=renderMessage("assistant","Đang xử lý...");
+ busy=true;$("send").disabled=true;
+ try{
+  const data=await api("/chat",{method:"POST",body:JSON.stringify({message:text,conversation_id:currentConversation,search:searchEnabled})});
+  currentConversation=data.conversation_id;
+  loading.remove();
+  messages.push({role:"assistant",content:data.answer,sources:data.sources||[]});
+  renderMessage("assistant",data.answer,data.sources||[]);
+  await loadHistory();
+ }catch(err){
+  loading.remove();
+  if(err.message==="UNAUTHENTICATED"){token="";localStorage.removeItem("luz_session");showAuth("Phiên đăng nhập đã hết hạn.");}
+  else renderMessage("assistant","Lỗi: "+err.message);
+ }finally{busy=false;$("send").disabled=false;$("chat").scrollTop=$("chat").scrollHeight;}
+}
+$("send").onclick=sendMessage;
+$("prompt").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage();}};
+initialize();
+</script>
+</body>
+</html>
